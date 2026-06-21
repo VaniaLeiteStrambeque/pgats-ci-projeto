@@ -1,0 +1,39 @@
+name: Pipeline CI - Trabalho Final (JavaScript)
+
+# Gatilhos de execução exigidos
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch: # Execução manual
+  schedule:
+    - cron: '*/7 * * * 0' # Executa a cada 7 minutos apenas aos domingos
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Baixa o código do repositório
+    - name: Checkout do código
+      uses: actions/checkout@v4
+
+    # 2. Configura o ambiente JavaScript (Node.js)
+    - name: Configurar Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20' # Versão estável do Node
+
+    # 3. Instala o Jest e o gerador de relatórios
+    - name: Instalar dependências
+      run: npm install
+
+    # 4. Executa os testes automatizados (isso vai gerar o HTML automaticamente)
+    - name: Executar testes com Jest
+      run: npm test
+
+    # 5. Salva o relatório gerado na pipeline
+    - name: Armazenar/Publicar relatório de testes
+      uses: actions/upload-artifact@v4
+      with:
+        name: Relatorio-Jest-HTML
+        path: relatorio_testes.html

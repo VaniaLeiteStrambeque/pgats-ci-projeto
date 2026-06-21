@@ -1,0 +1,25 @@
+{
+  "name": "trabalho-ci-cd-js",
+  "version": "1.0.0",
+  "description": "Pipeline CI/CD com JavaScript e Jest",
+  "main": "src/validador.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "reporters": [
+      "default",
+      [
+        "jest-html-reporter",
+        {
+          "pageTitle": "Relatório de Execução de Testes",
+          "outputPath": "./relatorio_testes.html"
+        }
+      ]
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "jest-html-reporter": "^3.10.0"
+  }
+}
